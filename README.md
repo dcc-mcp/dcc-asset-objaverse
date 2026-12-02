@@ -11,8 +11,9 @@ users may continue to use the MCP endpoint.
 
 ### Install or update the CLI
 
-`dcc-mcp-cli` is the preferred control path for every shell-capable agent. If
-it is missing, ask the user before installing the latest official release:
+`dccmcp` is the preferred control path for shell-capable agents. The
+`dcc-mcp-cli` executable remains a compatibility alias. If `dccmcp` is missing,
+ask the user before installing the latest official release:
 
 On Linux/macOS, download and inspect the installer:
 
@@ -44,16 +45,11 @@ run the reviewed local installer under the current execution policy:
 Keep an official build current through the release manifest:
 
 ```bash
-dcc-mcp-cli update check
+dccmcp update check
+dccmcp update
 ```
 
-Only after the user explicitly confirms the update:
-
-```bash
-dcc-mcp-cli update apply --yes
-```
-
-`update apply` downloads and stages the latest CLI for the next launch. It
+`update` checks, downloads, and stages the latest CLI for the next launch. It
 does not update a running `dcc-mcp-server`; update that server in its own
 environment.
 
@@ -64,20 +60,20 @@ This fails closed instead of falling back to direct MCP. Choose one stable
 after the task.
 
 ```bash
-dcc-mcp-cli dcc-types
-dcc-mcp-cli list
-dcc-mcp-cli search --query "<task>" --dcc-type <host>
-dcc-mcp-cli describe <tool-slug>
-dcc-mcp-cli call <tool-slug> --require-gateway --agent-session-id "<task-id>" --json '{"key":"value"}'
+dccmcp dcc-types
+dccmcp list
+dccmcp search --query "<task>" --dcc-type <host>
+# Follow the search result next_step before calling a tool.
+dccmcp call <tool-slug> --require-gateway --agent-session-id "<task-id>" --json '{"key":"value"}'
 ```
 
-If the package skill is not active, call
-`dcc-mcp-cli load-skill <skill-name> --dcc-type <host>`. After the task,
-query `dcc-mcp-cli stats --range "<task-window>" --session-id "<task-id>"` and pass only
+Follow the search result `next_step` to load a skill, describe a tool, or call
+it as directed. After the task,
+query `dccmcp stats --range "<task-window>" --session-id "<task-id>"` and pass only
 bounded evidence to the `review_skill_improvement` prompt from
 `dcc-mcp-skills-creator`.
 Choose a supported `--range` covering the full task start-to-review window;
-see `dcc-mcp-cli stats --help`.
+see `dccmcp stats --help`.
 
 
 ![Workflow showcase](docs/images/dcc-asset-objaverse-showcase.webp)
@@ -90,8 +86,8 @@ It does not import files into a DCC scene; host import belongs in host skills.
 ## Install
 
 ```bash
-dcc-mcp-cli marketplace add dcc-mcp/dcc-asset-objaverse
-dcc-mcp-cli marketplace install dcc-asset-objaverse
+dccmcp marketplace add dcc-mcp/dcc-asset-objaverse
+dccmcp marketplace install dcc-asset-objaverse
 ```
 
 ## Requirements
@@ -99,6 +95,9 @@ dcc-mcp-cli marketplace install dcc-asset-objaverse
 ```bash
 python -m pip install objaverse
 ```
+
+Downloads can replace an existing file with the same target name in `output_dir`.
+Choose a separate output directory when retaining an existing file.
 
 ## Tools
 
@@ -109,5 +108,6 @@ python -m pip install objaverse
 ## License Notes
 
 This wrapper is MIT licensed. Objaverse as a dataset is licensed separately;
-individual objects carry their own Creative Commons licenses. Always keep the
-returned `license` and attribution metadata with downloaded assets.
+individual objects carry their own Creative Commons licenses. Obtain each
+object’s annotations separately and retain its license and attribution metadata;
+the download result only includes a general license notice.
