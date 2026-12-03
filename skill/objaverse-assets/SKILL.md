@@ -23,5 +23,6 @@ metadata:
 # Objaverse Assets
 
 Use this skill to sample Objaverse UIDs, inspect annotations, and download GLB
-objects. Preserve returned license and attribution metadata with downloaded
-files.
+objects. Fetch object annotations separately and preserve the per-object license
+and attribution with downloaded files; the download result contains only a
+general license notice. Downloads can replace existing files with the same name.

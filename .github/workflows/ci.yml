@@ -18,5 +18,8 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m pip install --upgrade pip dcc-mcp-core pyyaml
+      - name: Install dependency for live Objaverse smoke
+        if: env.RUN_LIVE_API_SMOKE == 'true'
+        run: python -m pip install objaverse
       - run: python -m compileall skill tests
       - run: python tests/smoke_test.py
